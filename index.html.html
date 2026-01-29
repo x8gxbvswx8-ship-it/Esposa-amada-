@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>5 Meses Junto a Ti ❤️</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Playfair+Display:wght@600&display=swap');
+
+/* ===== BOTÓN MÚSICA ===== */
+#musicBtn{
+    position:fixed;
+    bottom:25px;
+    right:25px;
+    background:#7b1fa2;
+    color:white;
+    border:none;
+    padding:14px 22px;
+    border-radius:50px;
+    font-size:1em;
+    cursor:pointer;
+    box-shadow:0 10px 25px rgba(0,0,0,.3);
+    z-index:999;
+}
+
+/* ===== BODY ===== */
+body{
+    margin:0;
+    background:linear-gradient(135deg,#f3e5f5,#fde2f3);
+    font-family:'Playfair Display', serif;
+    overflow-y:auto;
+}
+
+/* ===== PETALOS ===== */
+.fall{
+    position:fixed;
+    top:-10%;
+    font-size:22px;
+    animation:fall 14s linear infinite;
+    opacity:.7;
+    pointer-events:none;
+}
+@keyframes fall{
+    0%{transform:translateY(0) rotate(0deg);opacity:0}
+    10%{opacity:1}
+    100%{transform:translateY(120vh) rotate(360deg);opacity:0}
+}
+
+/* ===== LIBRO ===== */
+#book{
+    width:90%;
+    max-width:1100px;
+    margin:80px auto;
+    perspective:2000px;
+}
+
+/* ===== PORTADA ===== */
+.cover{
+    background:linear-gradient(135deg,#8e24aa,#ce93d8,#f8bbd0);
+    color:#fffdf7;
+    padding:170px 40px;
+    border-radius:40px;
+    text-align:center;
+    cursor:pointer;
+    transform-origin:left;
+    transition:transform 2.2s ease;
+    box-shadow:0 50px 120px rgba(0,0,0,.35);
+    position:relative;
+    overflow:hidden;
+}
+
+.cover h1{
+    font-family:'Dancing Script', cursive;
+    font-size:4.8em;
+}
+
+.cover p{font-size:1.5em}
+.cover span{font-size:1.3em;margin-top:30px;display:block}
+
+/* ===== TEXTO DORADO REAL ===== */
+.gold-text{
+    background:linear-gradient(
+        135deg,
+        #6b4e16,
+        #c9a44c,
+        #f5e08e,
+        #c9a44c,
+        #8a6b1f
+    );
+    background-size:400% 400%;
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+    text-shadow:
+        0 2px 4px rgba(0,0,0,.35),
+        0 0 12px rgba(201,164,76,.45);
+    animation:goldShine 8s ease infinite;
+}
+
+@keyframes goldShine{
+    0%{background-position:0% 50%}
+    50%{background-position:100% 50%}
+    100%{background-position:0% 50%}
+}
+
+/* ===== CORAZONES ===== */
+.cover .heart{
+    position:absolute;
+    font-size:28px;
+    animation:floatHeart 16s linear infinite;
+    opacity:.45;
+}
+.cover .heart:nth-child(1){left:5%}
+.cover .heart:nth-child(2){left:20%}
+.cover .heart:nth-child(3){left:35%}
+.cover .heart:nth-child(4){left:50%}
+.cover .heart:nth-child(5){left:65%}
+.cover .heart:nth-child(6){left:80%}
+.cover .heart:nth-child(7){left:90%}
+
+@keyframes floatHeart{
+    0%{bottom:-10%;transform:scale(.8)}
+    100%{bottom:120%;transform:scale(1.4) rotate(360deg)}
+}
+
+/* ===== PÁGINAS ===== */
+.pages{
+    background:#fffaf3;
+    border-radius:30px;
+    padding:50px;
+    margin-top:-30px;
+    opacity:0;
+    transform:translateY(50px);
+    transition:2s;
+}
+
+#book.open .cover{transform:rotateY(-160deg)}
+#book.open .pages{opacity:1;transform:translateY(0)}
+
+.section{display:none}
+#menu{display:block}
+
+/* ===== MENÚ ===== */
+#menu{
+    background:linear-gradient(270deg,#fde2f3,#e1bee7,#f8bbd0);
+    background-size:600% 600%;
+    animation:bgMove 12s ease infinite;
+    padding:60px;
+    border-radius:25px;
+    text-align:center;
+}
+
+@keyframes bgMove{
+    0%{background-position:0% 50%}
+    50%{background-position:100% 50%}
+    100%{background-position:0% 50%}
+}
+
+button{
+    background:#ab47bc;
+    color:white;
+    border:none;
+    padding:16px 40px;
+    border-radius:40px;
+    font-size:1.1em;
+    cursor:pointer;
+    margin:15px;
+}
+
+/* ===== CARTA ===== */
+.letter{
+    max-width:800px;
+    margin:auto;
+    line-height:2;
+    font-size:1.15em;
+    color:#4a235a;
+}
+
+.letter p{
+    background:rgba(255,255,255,.6);
+    padding:40px;
+    border-radius:25px;
+    box-shadow:0 15px 40px rgba(0,0,0,.08);
+}
+
+.letter i{
+    display:block;
+    margin-top:30px;
+    text-align:center;
+    color:#6a1b9a;
+}
+
+.letter strong{
+    display:block;
+    margin-top:25px;
+    text-align:right;
+}
+
+/* ===== GALERÍA ===== */
+.gallery{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:35px;
+}
+
+.card{
+    perspective:1200px;
+    cursor:pointer;
+    transition:transform .6s ease, box-shadow .6s ease;
+}
+
+.card:hover{
+    transform:translateY(-10px) scale(1.03);
+    box-shadow:0 30px 70px rgba(171,71,188,.45);
+}
+
+.card-inner{
+    width:100%;
+    height:280px;
+    transition:transform 1.2s ease;
+    transform-style:preserve-3d;
+    position:relative;
+}
+
+.card.open .card-inner{transform:rotateY(180deg)}
+
+.card-front,.card-back{
+    position:absolute;
+    width:100%;
+    height:100%;
+    backface-visibility:hidden;
+    border-radius:18px;
+    box-shadow:0 15px 35px rgba(0,0,0,.25);
+}
+
+.card-front{
+    background:linear-gradient(135deg,#f3e5f5,#fce4ec);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:#6a1b9a;
+}
+
+.card-back{
+    transform:rotateY(180deg);
+    overflow:hidden;
+    background:#000;
+}
+
+.card-back img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    transition:transform 1.2s ease, filter 1.2s ease;
+}
+
+.card.open .card-back img{
+    transform:scale(1.08);
+    filter:brightness(1.05) saturate(1.1);
+}
+
+/* ===== PROMESA FINAL ===== */
+#promise{
+    display:none;
+    max-width:800px;
+    margin:60px auto 0;
+    text-align:center;
+    font-family:'Dancing Script', cursive;
+    font-size:2.2em;
+    color:#7b1fa2;
+    text-shadow:0 0 15px rgba(186,104,200,.6);
+    white-space:pre-wrap;
+}
+
+/* ===== ANILLO ===== */
+#ring{
+    display:none;
+    text-align:center;
+    font-size:3.5em;
+    margin-top:20px;
+    animation:ringGlow 2s ease-in-out infinite alternate;
+}
+
+@keyframes ringGlow{
+    from{text-shadow:0 0 10px gold}
+    to{text-shadow:0 0 35px gold}
+}
+
+footer{text-align:center;margin-top:40px;font-style:italic}
+</style></head>
+
+<body>
+
+<audio id="music" loop>
+  <source src="Tercer Cielo- Lindo Viaje (Audio).mp3" type="audio/mpeg">
+</audio>
+
+<span class="fall" style="left:10%">🌸</span>
+<span class="fall" style="left:30%">❤️</span>
+<span class="fall" style="left:50%">🌸</span>
+<span class="fall" style="left:70%">❤️</span>
+<span class="fall" style="left:90%">🌸</span>
+
+<div id="book">
+
+<div class="cover" onclick="openBook()">
+    <span class="heart">❤️</span><span class="heart">💖</span><span class="heart">💗</span>
+    <span class="heart">💜</span><span class="heart">💞</span><span class="heart">💘</span>
+   <h1 class="gold-text">5 Meses de Amor</h1>
+    <p>Una historia escrita por Dios</p>
+    <span>Haz clic para abrir 📖</span>
+
+
+<div id="promiseText" style="
+    display:none;
+    text-align:center;
+    font-family:'Dancing Script', cursive;
+    font-size:2.2em;
+    color:#7b1fa2;
+    margin-top:40px;
+"></div>
+
+<div id="ring" style="
+    display:none;
+    font-size:3em;
+    margin-top:20px;
+    animation:ringGlow 2s infinite;
+">💍</div>
+
+</div>
+
+<div class="pages">
+
+<section id="menu" class="section">
+<h2>Elige qué deseas ver 💖</h2>
+<button onclick="showSection('letter')">💌 Carta</button>
+<button onclick="showSection('photos')">📸 Fotos</button>
+<button onclick="closeBook()">💍 Cerrar</button>
+</section>
+
+<section id="letter" class="section">
+<div class="letter">
+<h2>Mi Carta Para Ti 💌</h2>
+
+<p>
+Querida Eunice,<br><br>
+
+Quería decirte gracias por soportarme y, sobre todo, amada mía,
+gracias a Dios por estos cinco meses,
+por tu amor tan bonito y por caminar conmigo este camino.<br><br>
+
+Esto recién comienza y quiero seguir de la mano de Dios
+y de la tuya, hoy y siempre.
+A pesar de todas las cosas que sucedan en esta nueva aventura
+que estamos iniciando,
+lo primordial para mí es adorar a Dios a tu lado.<br><br>
+
+Sé que tenemos sueños, metas y anhelos de que se cumplan,
+y debemos agradar a Dios,
+porque si aprendemos a agradarlo,
+Él será el patrocinador de nuestros sueños y nuestras metas.<br><br>
+
+Pero, sobre todo,
+quiero llegar a ese día donde te vea vestida de blanco
+y te escuche decir “acepto”.
+Quiero y deseo pasar el resto de mi vida contigo,
+sirviendo a Dios y caminando juntos en Su propósito.<br><br>
+
+<i>
+“Encomienda al Señor tu camino; confía en Él, y Él hará.”
+<br>Salmos 37:5
+</i><br><br>
+
+<strong>Tu futuro esposo 💍</strong>
+</p>
+
+<button onclick="showSection('menu')">⬅ Volver</button>
+</div>
+</section>
+
+<!-- 📸 FOTOS CONFIGURADAS (12) -->
+<section id="photos" class="section">
+<h2>Nuestros Momentos 📸</h2>
+
+<div class="gallery">
+
+<!-- FOTO 1 -->
+<div class="card" onclick="this.classList.toggle('open')">
+  <div class="card-inner">
+    <div class="card-front">Dios escribió nuestro comienzo ❤️</div>
+    <div class="card-back"><img src="foto1.jpeg"></div>
+  </div>
+</div>
+
+<!-- FOTO 2 -->
+<div class="card" onclick="this.classList.toggle('open')">
+  <div class="card-inner">
+    <div class="card-front">Contigo, todo valió la pena ❤️</div>
+    <div class="card-back"><img src="foto2.0.jpeg"></div>
+  </div>
+</div>
+
+<!-- FOTO 3 -->
+<div class="card" onclick="this.classList.toggle('open')">
+  <div class="card-inner">
+    <div class="card-front">A tu lado aprendí a amar ❤️</div>
+    <div class="card-back"><img src="foto3.0.jpeg"></div>
+  </div>
+</div>
+
+<!-- FOTO 4 -->
+<div class="card" onclick="this.classList.toggle('open')">
+  <div class="card-inner">
+    <div class="card-front">Entre risas nació nuestro amor ❤️</div>
+    <div class="card-back"><img src="foto4.jpeg"></div>
+  </div>
+</div>
+
+<!-- FOTO 5 -->
+<div class="card" onclick="this.classList.toggle('open')">
+  <div class="card-inner">
+    <div class="card-front">Un amor que honra a Dios ❤️</div>
+    <div class="card-back"><img src="foto5.0.jpeg"></div>
+  </div>
+</div>
+
+<!-- FOTO 6 -->
+<div class="card" onclick="this.classList.toggle('open')">
+  <div class="card-inner">
+    <div class="card-front">No fue casualidad fue Dios ❤️</div>
+    <div class="card-back"><img src="foto6.0.jpeg"></div>
+  </div>
+</div>
+
+<!-- FOTO 7 -->
+<div class="card" onclick="this.classList.toggle('open')">
+  <div class="card-inner">
+    <div class="card-front">Cada recuerdo me acerca a ti ❤️</div>
+    <div class="card-back"><img src="foto7.0.jpeg"></div>
+  </div>
+</div>
+
+<!-- FOTO 8 -->
+<div class="card" onclick="this.classList.toggle('open')">
+  <div class="card-inner">
+    <div class="card-front">Nuestro amor, bendecido por Dios ❤️</div>
+    <div class="card-back"><img src="foto8.jpeg"></div>
+  </div>
+</div>
+
+<!-- FOTO 9 -->
+<div class="card" onclick="this.classList.toggle('open')">
+  <div class="card-inner">
+    <div class="card-front">Un amor con fe y propósito ❤️</div>
+    <div class="card-back"><img src="foto9.0.jpeg"></div>
+  </div>
+</div>
+
+<!-- FOTO 10 -->
+<div class="card" onclick="this.classList.toggle('open')">
+  <div class="card-inner">
+    <div class="card-front">Caminamos juntos en fe ❤️</div>
+    <div class="card-back"><img src="foto10.0.jpeg"></div>
+  </div>
+</div>
+
+<!-- FOTO 11 -->
+<div class="card" onclick="this.classList.toggle('open')">
+  <div class="card-inner">
+    <div class="card-front">Tu sonrisa, mi regalo ❤️</div>
+    <div class="card-back"><img src="foto11.0.jpeg"></div>
+  </div>
+</div>
+
+<!-- FOTO 12 -->
+<div class="card" onclick="this.classList.toggle('open')">
+  <div class="card-inner">
+    <div class="card-front">Para siempre comienza contigo. ❤️</div>
+    <div class="card-back"><img src="foto12.0.jpeg"></div>
+  </div>
+</div>
+
+</div>
+
+<button onclick="showSection('menu')">⬅ Volver</button>
+</section>
+
+<footer>
+Con todo mi amor 💕<br>
+Tu futuro esposo💍
+</footer>
+
+
+<div id="promise"></div>
+<div id="ring">💍</div>
+
+
+</div>
+</div>
+
+<script>
+let playing = false;
+const music = document.getElementById("music");
+
+function toggleMusic(){
+    if(!playing){
+        music.play();
+        document.getElementById("musicBtn").innerText="⏸ Pausar";
+        playing = true;
+    }else{
+        music.pause();
+        document.getElementById("musicBtn").innerText="🎶 Música";
+        playing = false;
+    }
+}
+</script>
+
+<script>
+/* 📖 ABRIR LIBRO */
+function openBook(){
+    document.getElementById("book").classList.add("open");
+}
+
+/* 💍 CERRAR LIBRO + PROMESA */
+function closeBook(){
+    const promiseText = getPromise();
+
+    const book = document.getElementById("book");
+    const promiseBox = document.getElementById("promiseText");
+    const ring = document.getElementById("ring");
+    const petals = document.getElementById("finalPetals");
+
+    /* reset visual */
+    promiseBox.innerHTML = "";
+    promiseBox.style.display = "block";
+    ring.style.display = "block";
+    petals.style.display = "block";
+
+    /* escribir promesa */
+    typePromise(promiseText);
+
+    /* cerrar libro después de escribir */
+    setTimeout(() => {
+        book.classList.remove("open");
+    }, 3500);
+
+    /* limpiar y volver al menú */
+    setTimeout(() => {
+        promiseBox.style.display = "none";
+        ring.style.display = "none";
+        petals.style.display = "none";
+        showSection("menu");
+    }, 9000);
+}
+
+/* 📂 SECCIONES */
+function showSection(id){
+    document.querySelectorAll(".section")
+        .forEach(s => s.style.display = "none");
+    document.getElementById(id).style.display = "block";
+}
+
+/* ✍️ TEXTO LETRA POR LETRA */
+function typePromise(text){
+    const el = document.getElementById("promiseText");
+    let i = 0;
+
+    const interval = setInterval(() => {
+        el.innerHTML += text.charAt(i);
+        i++;
+        if(i >= text.length) clearInterval(interval);
+    }, 60);
+}
+
+/* 💖 PROMESA ÚNICA */
+function getPromise(){
+    return "Prometo amarte con Dios en el centro, hoy, mañana y por toda la vida.";
+}
+</script>
+<button id="musicBtn" onclick="toggleMusic()">🎶 Música</button>
+
+<div id="finalPetals" style="display:none">
+    <span class="final-petal" style="left:20%">🌸</span>
+    <span class="final-petal" style="left:40%">💖</span>
+    <span class="final-petal" style="left:60%">🌸</span>
+    <span class="final-petal" style="left:80%">💍</span>
+</div>
+</body>
+</html>
